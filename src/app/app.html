@@ -1,0 +1,19 @@
+<div class="app-container">
+  <header class="bg-primary text-white py-4 mb-4">
+    <div class="container">
+      <h1 class="h2 mb-0">
+        {{ title }}
+      </h1>
+      <p class="mb-0 mt-2">Aplicación CRUD con Angular y Axios - ReqRes API</p>
+    </div>
+  </header>
+
+  <div class="container mb-4">
+    <app-user-form 
+      [userToEdit]="userToEdit" 
+      (userSaved)="onUserSaved()">
+    </app-user-form>
+  </div>
+
+  <app-user-list (editUser)="onEditUser($event)"></app-user-list>
+</div>

@@ -1,0 +1,88 @@
+<!-- Button to trigger modal -->
+<button type="button" class="btn btn-primary" (click)="openNewUserModal()">
+  Agregar Usuario
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="userModalLabel">
+          {{ isEditMode ? 'Editar Usuario' : 'Agregar Usuario' }}
+        </h5>
+        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+      </div>
+      <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="firstName" class="form-label">Nombre *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="firstName" 
+              name="firstName"
+              [(ngModel)]="user.first_name" 
+              required
+              #firstName="ngModel"
+            >
+            <div *ngIf="firstName.invalid && firstName.touched" class="text-danger">
+              El nombre es requerido
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="lastName" class="form-label">Apellido *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="lastName" 
+              name="lastName"
+              [(ngModel)]="user.last_name" 
+              required
+              #lastName="ngModel"
+            >
+            <div *ngIf="lastName.invalid && lastName.touched" class="text-danger">
+              El apellido es requerido
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email *</label>
+            <input 
+              type="email" 
+              class="form-control" 
+              id="email" 
+              name="email"
+              [(ngModel)]="user.email" 
+              required
+              email
+              #email="ngModel"
+            >
+            <div *ngIf="email.invalid && email.touched" class="text-danger">
+              <span *ngIf="email.errors?.['required']">El email es requerido</span>
+              <span *ngIf="email.errors?.['email']">Email inválido</span>
+            </div>
+          </div>
+
+          <div *ngIf="isEditMode" class="mb-3">
+            <label for="avatar" class="form-label">Avatar URL</label>
+            <input 
+              type="url" 
+              class="form-control" 
+              id="avatar" 
+              name="avatar"
+              [(ngModel)]="user.avatar"
+            >
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!userForm.form.valid">
+            {{ isEditMode ? 'Actualizar' : 'Crear' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
